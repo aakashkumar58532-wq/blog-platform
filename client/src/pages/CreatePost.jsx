@@ -1,0 +1,60 @@
+import { useState } from "react";
+import axios from "axios";
+
+function CreatePost() {
+  const [title, setTitle] = useState("");
+  const [content, setContent] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      await axios.post(
+        "http://localhost:5000/api/posts",
+        {
+          title,
+          content
+        }
+      );
+
+      alert("Post Created");
+
+      setTitle("");
+      setContent("");
+
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  return (
+    <div>
+      <h1>Create Post</h1>
+
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          placeholder="Title"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+        />
+
+        <br /><br />
+
+        <textarea
+          placeholder="Content"
+          value={content}
+          onChange={(e) => setContent(e.target.value)}
+        />
+
+        <br /><br />
+
+        <button type="submit">
+          Create
+        </button>
+      </form>
+    </div>
+  );
+}
+
+export default CreatePost;
